@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Placement</title>
+    <style>
+        body {
+            font-family: arial;
+            background: white;
+            margin: 0;
+            padding: 25px;
+            color: #333;
+        }
+        
+        h2,
+        p {
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 22px;
+        }
+        
+        .container {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        fieldset {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        
+        legend {
+            font-weight: bold;
+            font-size: 13px;
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .academic {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px;
+            margin-top: 7px;
+            margin-bottom: 12px;
+            border: 1px solid white;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            height: 75px;
+        }
+        
+        .interest {
+            display: inline-block;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 7px;
+            margin: 5px 3px;
+            font-size: 12px;
+        }
+        
+        .interest input {
+            width: auto;
+            margin: 0;
+        }
+        
+        .button {
+            text-align: right;
+        }
+        
+        button {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .submit {
+            background: #2563eb;
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            color: gray;
+            font-size: 11px;
+            margin: 25px;
+        }
+        
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .academic {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Campus Placement Registration</h2>
+    <p>Please fill out the form below to register for campus placement.</p>
+    <div class="container">
+        <form>
+            <!-- personal details -->
+            <fieldset>
+                <legend>Personal Details</legend>
+                <div class="row">
+                    <div>
+                        <label>Full Name *</label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+                    <div>
+                        <label>University Roll No. *</label>
+                        <input type="text" placeholder="e.g.,21CSE1234" required>
+                    </div>
+                    <div>
+                        <label>Email *</label>
+                        <input type="email" placeholder="name@example.com" required>
+                    </div>
+                    <div>
+                        <label>Mobile Number *</label>
+                        <input type="tel" placeholder="10-digit number" pattern="[0-9]{10}" required>
+                        <small>Format: 10 digits</small>
+                    </div>
+                    <div>
+                        <label>Date of birth *</label>
+                        <input type="date" required>
+                    </div>
+                    <div>
+                        <label>Gender *</label>
+                        <select required>
+                                <option value="">Select</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                    </div>
+                </div>
+                <label>Address *</label>
+                <textarea placeholder="enter complete address" required></textarea>
+            </fieldset>
+            <!-- acadmic details -->
+            <fieldset>
+                <legend> Academic Details</legend>
+                <div class="academic">
+                    <div>
+                        <label>Program *</label>
+                        <select required>
+                            <option value="">Select</option>
+                            <option>B.tech</option>
+                            <option>M.tech</option>
+                            <option>MCA</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Branch / Department *</label>
+                        <input type="text" placeholder="e.g., CSE" required>
+                    </div>
+                    <label>Passing Year *</label>
+                    <input type="number" placeholder="e.g., 2026" required>
+
+                </div>
+                <div>
+                    <label>CGPA *</label>
+                    <input type="number" step="0.01" placeholder="e.g., 8.25" required>
+                </div>
+                <div>
+                    <label> Active Backlogs *</label>
+                    <input type="number" value="0" required>
+
+                </div>
+                <div>
+                    <label>Class 10(%)</label>
+                    <input type="number" placeholder="e.g., 88.5">
+                </div>
+                <div>
+                    <label>Class 12(%)</label>
+                    <input type="number" placeholder="e.g., 84.5">
+                </div>
+
+            </fieldset>
+            <!-- skill and placement preferences -->
+            <fieldset>
+                <legend>Skills & Placement preferences</legend>
+                <label>Areas of Interest *</label>
+                <br>
+                <span class="interest">
+                    <input type="checkbox"> Software Devlopment 
+                </span>
+                <span class="interest">
+                    <input type="checkbox"> Data Science
+                </span>
+                <span class="interest">
+                    <input type="checkbox"> AI/ML
+                </span>
+                <span class="interest">
+                    <input type="checkbox"> Cyber Security
+                </span>
+                <span class="interest">
+                    <input type="checkbox"> Cloud/Devops 
+                </span>
+                <span class="interest">
+                    <input type="checkbox"> Core/Non-IT
+                </span>
+                <p> Select at least one interest area.</p>
+                <br>
+                <div class="row">
+                    <div>
+                        <label>Preferred Job Location *</label>
+                        <input type="text" placeholder="e.g., Bengaluru/hydrabad/Any" required>
+                    </div>
+                    <div>
+                        <label>Preferred Work Type *</label>
+                        <select required>
+                            <option value="">Select</option>
+                            <option> Work from office</option>
+                            <option> Work from home</option>
+                            <option>Hybrid</option>
+                            <option>Any</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Key Skills</label>
+                        <input type="text" placeholder="Java,Python,Sql,React,Aws">
+                        <small> Separate skills with commas.</small>
+                    </div>
+                    <div>
+                        <label>LinkedIn Profile</label>
+                        <input type="url" placeholder="LinkedIn profile link">
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label>Resume (PDF) *</label>
+                        <input type="file" accept=".pdf" required>
+                        <small>Upload a single PDF file.</small>
+                    </div>
+                </div>
+            </fieldset>
+            <!-- declaration -->
+            <fieldset>
+                <legend>Declaration</legend>
+                <input type="checkbox" required style="width:auto;">
+                <label> I declare that the information provided is true to the best of my knowledge and i agree to abide by the placement policy.</label>
+            </fieldset>
+            <!-- button -->
+            <div class="buttons">
+                <button type="reset">Reset</button>
+                <button type="submit" class="submit"> Submit Registration</button>
+            </div>
+        </form>
+    </div>
+    <footer>
+        Campus Placement Cell | For assistance, contact placement@kiit.ac.in
+    </footer>
+</body>
+
+</html>
